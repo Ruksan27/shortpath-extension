@@ -39,6 +39,15 @@
   .glass-panel {
     @apply rounded-2xl border border-white/5 bg-surface-800/80;
   }
+
+  .sp-shell {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .sp-sidebar {
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.4);
+  }
 }
 
 /* Custom scrollbar */

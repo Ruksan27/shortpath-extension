@@ -1,6 +1,6 @@
 /// <reference types="chrome"/>
 import { useState, useEffect, useRef, useCallback } from 'react';
-import type { AppState, AppSettings, LatLng } from '@/types';
+import type { AppState, AppSettings } from '@/types';
 import MapView, { MapViewHandle } from '@/components/MapView';
 
 const initialAppState: AppState = {
@@ -43,7 +43,6 @@ export default function SidePanel() {
   const [originSuggestions, setOriginSuggestions] = useState<Suggestion[]>([]);
   const [destSuggestions, setDestSuggestions] = useState<Suggestion[]>([]);
   const [statusMsg, setStatusMsg] = useState('');
-  const [routeComparison, setRouteComparison] = useState<any[]>([]);
   const mapRef = useRef<MapViewHandle>(null);
 
   // Load saved settings
@@ -277,7 +276,11 @@ export default function SidePanel() {
                             hour: '2-digit', 
                             minute: '2-digit',
                             hour12: true 
-                        })
+                        }),
+                        polyline: {
+                            decodedPoints: altRoute.geometry.coordinates.map((c: number[]) => ({ lat: c[1], lng: c[0] })),
+                            encodedPolyline: '',
+                        },
                     });
                 }
             }
@@ -329,6 +332,8 @@ export default function SidePanel() {
                     },
                     legs: [],
                     source: 'osm' as const,
+                        mode: shortest.config.id === 'bike' ? 'bike' : shortest.config.id === 'foot' ? 'walking' : 'car',
+                        geometry: JSON.stringify(alt.route.geometry),
                 });
             });
         }
@@ -350,6 +355,8 @@ export default function SidePanel() {
             },
             legs: [],
             source: 'osm' as const,
+            mode: (shortest.config.id === 'bike' ? 'bike' : shortest.config.id === 'foot' ? 'walking' : 'car') as 'car' | 'bike' | 'walking',
+            geometry: JSON.stringify(shortest.route.geometry),
         };
 
         setState(s => ({
@@ -392,10 +399,9 @@ const selectSuggestion = (type: 'origin' | 'destination', s: Suggestion) => {
 };
 
 return (
-    <div className="flex h-full w-full overflow-hidden" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <div className="sp-shell flex h-full w-full overflow-hidden">
         {/* Sidebar */}
-        <div className="w-[300px] shrink-0 h-full flex flex-col" 
-             style={{ background: 'linear-gradient(180deg, #1a1a2e 0%, #16213e 100%)', boxShadow: '4px 0 20px rgba(0,0,0,0.4)' }}>
+        <div className="sp-sidebar w-[300px] shrink-0 h-full flex flex-col">
             
             {/* Header */}
             <div className="p-4 border-b border-white/10">
@@ -503,7 +509,7 @@ return (
                                  }`}>
                                 <div className="flex items-center justify-between mb-2">
                                     <div className="flex items-center gap-2">
-                                        <span className="text-sm font-semibold" style={{ color: comp.color }}>{comp.mode}</span>
+                                        <span className={`text-sm font-semibold ${comp.mode === '🚗 Car' ? 'text-blue-400' : comp.mode === '🏍️ Bike' ? 'text-violet-400' : 'text-pink-400'}`}>{comp.mode}</span>
                                         {isShortest && (
                                             <span className="text-xs bg-emerald-600 text-white px-2 py-0.5 rounded-full font-bold">
                                                 🏆 SHORTEST
@@ -549,16 +555,15 @@ return (
         <div className="flex-grow h-full relative">
             <MapView
                 ref={mapRef}
-                origin={state.origin}
-                destination={state.destination}
-                waypoints={state.waypoints}
+                origin={state.origin || undefined}
+                destination={state.destination || undefined}
                 routes={state.routes}
                 alternativeRoutes={state.alternativeRoutes || []}
-                selectedRouteId={state.selectedRouteId}
-                dijkstraRoute={state.dijkstraRoute}
+                selectedRouteId={state.selectedRouteId || undefined}
+                dijkstraRoute={state.dijkstraRoute || undefined}
                 onSelectRoute={(id: string) => setState(s => ({ ...s, selectedRouteId: id }))}
                 navigationMode={state.navigationMode}
-                currentLocation={state.currentLocation}
+                currentLocation={state.currentLocation || undefined}
             />
         </div>
     </div>
