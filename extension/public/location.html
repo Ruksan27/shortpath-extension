@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Grant Location Access</title>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: #1a1a2e;
+      color: white;
+    }
+    .box {
+      background: #16213e;
+      padding: 40px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.1);
+      max-width: 400px;
+    }
+    h2 { margin-top: 0; }
+    p { color: #a0aec0; font-size: 14px; line-height: 1.5; }
+    button {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+    button:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    #msg { font-weight: bold; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>📍 Precise Location Needed</h2>
+    <p>Chrome does not allow side panels to show popup permission prompts. To use your exact location, you must grant permission here first.</p>
+    <button id="req">Ask Permission</button>
+    <div id="msg"></div>
+  </div>
+
+  <script src="location.js"></script>
+</body>
+</html>
