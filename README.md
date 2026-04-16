@@ -28,8 +28,8 @@ A powerful Chrome extension that provides **free, open-source routing** using Op
 │  └──────────────────────┬─────────────────────────────┘  │
 │                         │                                 │
 └─────────────────────────┼─────────────────────────────────┘
-													│
-													▼
+                          │
+                          ▼
 ┌─────────────────────────────────────────────────────────┐
 │                    Backend Proxy                         │
 │  ┌──────────────────────────────────────────────────┐   │
@@ -38,9 +38,9 @@ A powerful Chrome extension that provides **free, open-source routing** using Op
 │  └──────────────────────┬───────────────────────────┘   │
 │                         │                                │
 └─────────────────────────┼────────────────────────────────┘
-													│
-					┌───────────────┴───────────────┐
-					▼                               ▼
+                          │
+          ┌───────────────┴───────────────┐
+          ▼                               ▼
 ┌─────────────────────┐       ┌─────────────────────┐
 │  OpenRouteService   │       │   OSRM Demo Server  │
 │  (Free API Key)     │       │   (No Key Needed)   │
@@ -96,14 +96,14 @@ Example usage on a website:
 <div id="merchant-distance"></div>
 <script src="/merchant-distance-widget.js"></script>
 <script>
-	MerchantDistanceWidget.init({
-		containerId: 'merchant-distance',
-		merchantLat: 27.7172,
-		merchantLng: 85.3240,
-		title: 'Distance from your location',
-		buttonText: 'Open Route',
-		profile: 'fossgis_osrm_car'
-	});
+  MerchantDistanceWidget.init({
+    containerId: 'merchant-distance',
+    merchantLat: 27.7172,
+    merchantLng: 85.3240,
+    title: 'Distance from your location',
+    buttonText: 'Open Route',
+    profile: 'fossgis_osrm_car'
+  });
 </script>
 ```
 
@@ -261,37 +261,37 @@ Calculate routes between origin and destination.
 **Request Body:**
 ```json
 {
-	"origin": { "lat": 40.7128, "lng": -74.0060 },
-	"destination": { "lat": 34.0522, "lng": -118.2437 },
-	"travelMode": "driving-car",
-	"routingPreference": "fastest"
+  "origin": { "lat": 40.7128, "lng": -74.0060 },
+  "destination": { "lat": 34.0522, "lng": -118.2437 },
+  "travelMode": "driving-car",
+  "routingPreference": "fastest"
 }
 ```
 
 **Response:**
 ```json
 {
-	"routes": [
-		{
-			"id": "ors-route-0",
-			"label": "ORS Route",
-			"metrics": {
-				"distanceMeters": 4489000,
-				"durationSeconds": 145800,
-				"hasTolls": false,
-				"hasHighways": true
-			},
-			"polyline": {
-				"encodedPolyline": "",
-				"decodedPoints": [
-					{ "lat": 40.7128, "lng": -74.0060 },
-					{ "lat": 40.7130, "lng": -74.0055 }
-				]
-			},
-			"source": "osm",
-			"color": "#3b82f6"
-		}
-	]
+  "routes": [
+    {
+      "id": "ors-route-0",
+      "label": "ORS Route",
+      "metrics": {
+        "distanceMeters": 4489000,
+        "durationSeconds": 145800,
+        "hasTolls": false,
+        "hasHighways": true
+      },
+      "polyline": {
+        "encodedPolyline": "",
+        "decodedPoints": [
+          { "lat": 40.7128, "lng": -74.0060 },
+          { "lat": 40.7130, "lng": -74.0055 }
+        ]
+      },
+      "source": "osm",
+      "color": "#3b82f6"
+    }
+  ]
 }
 ```
 
@@ -302,8 +302,8 @@ Health check endpoint.
 **Response:**
 ```json
 {
-	"status": "ok",
-	"time": "2026-04-06T12:00:00.000Z"
+  "status": "ok",
+  "time": "2026-04-06T12:00:00.000Z"
 }
 ```
 
@@ -397,3 +397,5 @@ For questions or issues:
 **Built with ❤️ using OpenStreetMap and open-source technologies**
 
 🌍 **Free. Private. Open.** 🌍
+
+
