@@ -1,0 +1,13 @@
+{
+  "name": "ecommerce-widget-demo",
+  "version": "1.0.0",
+  "description": "Simple server to test the eCommerce distance widget",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eCommerce - Vendor Distance Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f7fafc;
+            padding: 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            color: #2d3748;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #718096;
+            font-size: 16px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+        }
+
+        .product-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .product-vendor {
+            font-size: 14px;
+            color: #718096;
+            margin-bottom: 12px;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #38a169;
+            margin-bottom: 16px;
+        }
+
+        /* Widget Styles */
+        .mdw-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            background: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .mdw-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .mdw-status {
+            font-size: 13px;
+            color: #4a5568;
+            margin-bottom: 12px;
+            padding: 8px;
+            background: #f7fafc;
+            border-radius: 6px;
+        }
+
+        .mdw-status-error {
+            color: #e53e3e;
+            background: #fff5f5;
+        }
+
+        .mdw-btn {
+            width: 100%;
+            border: 0;
+            border-radius: 8px;
+            padding: 10px 16px;
+            background: #0f766e;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 8px;
+        }
+
+        .mdw-btn:hover:not([disabled]) {
+            background: #0d5f59;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .mdw-btn:active:not([disabled]) {
+            transform: translateY(0);
+        }
+
+        .mdw-btn[disabled] {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .mdw-btn-secondary {
+            background: #4a5568;
+        }
+
+        .mdw-btn-secondary:hover:not([disabled]) {
+            background: #2d3748;
+        }
+
+        .mdw-map-container {
+            margin-top: 12px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .info-box {
+            background: #ebf8ff;
+            border-left: 4px solid #4299e1;
+            padding: 16px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .info-box h3 {
+            color: #2b6cb0;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            color: #2c5282;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .info-box code {
+            background: #bee3f8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-header">
+        <h1>🛍️ Multi-Vendor eCommerce Demo</h1>
+        <p>See distance from your location to each vendor</p>
+    </div>
+
+    <div class="info-box">
+        <h3>ℹ️ How It Works</h3>
+        <p>
+            This demo shows how the <code>merchant-distance-widget.js</code> works in a real eCommerce site.<br>
+            • <strong>Vendor locations</strong> are stored in the database (latitude/longitude)<br>
+            • <strong>Customer location</strong> is detected via browser GPS (with permission)<br>
+            • <strong>Distance</strong> is calculated automatically<br>
+            • <strong>Route</strong> can be viewed on an embedded map (calls backend API)<br>
+            • <strong>Fallback:</strong> Opens OpenStreetMap directions if backend is not running
+        </p>
+    </div>
+
+    <div class="products-grid">
+        <!-- Product 1 - Kathmandu Vendor -->
+        <div class="product-card">
+            <div class="product-image">📱</div>
+            <div class="product-title">iPhone 15 Pro Max</div>
+            <div class="product-vendor">🏪 Tech Store Kathmandu</div>
+            <div class="product-price">Rs. 185,000</div>
+            
+            <!-- Distance Widget Container -->
+            <div id="vendor-distance-1"></div>
+            
+            <script src="/merchant-distance-widget.js"></script>
+            <script>
+                // Initialize widget for Vendor 1 (Kathmandu: 27.7172, 85.3240)
+                MerchantDistanceWidget.init({
+                    containerId: 'vendor-distance-1',
+                    merchantLat: 27.7172,  // From database
+                    merchantLng: 85.3240,  // From database
+                    title: '📍 Distance from you',
+                    buttonText: 'Show Route on Map',
+                    profile: 'fossgis_osrm_car',
+                    backendUrl: 'http://localhost:3001/api/routes',
+                    showMap: true
+                });
+            </script>
+        </div>
+
+        <!-- Product 2 - Pokhara Vendor -->
+        <div class="product-card">
+            <div class="product-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">💻</div>
+            <div class="product-title">MacBook Pro 16"</div>
+            <div class="product-vendor">🏪 Computer Hub Pokhara</div>
+            <div class="product-price">Rs. 285,000</div>
+            
+            <!-- Distance Widget Container -->
+            <div id="vendor-distance-2"></div>
+            
+            <script>
+                // Initialize widget for Vendor 2 (Pokhara: 28.2096, 83.9856)
+                MerchantDistanceWidget.init({
+                    containerId: 'vendor-distance-2',
+                    merchantLat: 28.2096,  // From database
+                    merchantLng: 83.9856,  // From database
+                    title: '📍 Distance from you',
+                    buttonText: 'Show Route on Map',
+                    profile: 'fossgis_osrm_car',
+                    backendUrl: 'http://localhost:3001/api/routes',
+                    showMap: true
+                });
+            </script>
+        </div>
+
+        <!-- Product 3 - Lalitpur Vendor -->
+        <div class="product-card">
+            <div class="product-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">🎧</div>
+            <div class="product-title">AirPods Pro 2</div>
+            <div class="product-vendor">🏪 Gadget World Lalitpur</div>
+            <div class="product-price">Rs. 32,000</div>
+            
+            <!-- Distance Widget Container -->
+            <div id="vendor-distance-3"></div>
+            
+            <script>
+                // Initialize widget for Vendor 3 (Lalitpur: 27.6766, 85.3252)
+                MerchantDistanceWidget.init({
+                    containerId: 'vendor-distance-3',
+                    merchantLat: 27.6766,  // From database
+                    merchantLng: 85.3252,  // From database
+                    title: '📍 Distance from you',
+                    buttonText: 'Show Route on Map',
+                    profile: 'fossgis_osrm_car',
+                    backendUrl: 'http://localhost:3001/api/routes',
+                    showMap: true
+                });
+            </script>
+        </div>
+    </div>
+
+    <script>
+        // NOTE: In a real application, the merchantLat and merchantLng would come from your database
+        // Example PHP integration:
+        /*
+        <div id="vendor-distance"></div>
+        <script>
+            MerchantDistanceWidget.init({
+                containerId: 'vendor-distance',
+                merchantLat: <?php echo $vendor['latitude']; ?>,
+                merchantLng: <?php echo $vendor['longitude']; ?>,
+                title: 'Distance from you',
+                buttonText: 'Show Route on Map',
+                backendUrl: 'https://yourdomain.com/api/routes'
+            });
+        </script>
+        */
+    </script>
+</body>
+</html>
